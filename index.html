@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NAWAT MIDDLEMAN - กฎกลางและช่องทางโอน</title>
+    <title>คุณ นวัฒน์ - กฎกลางและช่องทางโอน</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; scroll-behavior: smooth; }
@@ -17,8 +17,11 @@
 
         .container { max-width: 480px; margin: 0 auto; padding: 20px 15px; }
 
+        /* รูปปกด้านบนสุด (แสดงเต็มใบ ไม่ตัดขอบ) */
+        .cover-img { width: 100%; height: auto; border-radius: 16px; margin-bottom: 20px; border: 1px solid #38bdf8; box-shadow: 0 4px 25px rgba(56, 189, 248, 0.3); display: block; }
+
         /* ส่วนหัวและนาฬิกา */
-        .hero { text-align: center; padding: 30px 15px; background: radial-gradient(circle, #1e293b 0%, #050811 80%); border-radius: 16px; margin-bottom: 25px; }
+        .hero { text-align: center; padding: 25px 15px; background: radial-gradient(circle, #1e293b 0%, #050811 80%); border-radius: 16px; margin-bottom: 25px; }
         .badge { display: inline-block; border: 1px solid #38bdf8; color: #38bdf8; padding: 4px 14px; border-radius: 20px; font-size: 0.75rem; margin-bottom: 10px; }
         .hero h1 { font-size: 2rem; letter-spacing: 2px; margin-bottom: 5px; }
         .hero p { color: #94a3b8; font-size: 0.85rem; margin-bottom: 20px; }
@@ -54,7 +57,7 @@
 <body>
 
 <nav>
-    <div class="logo">⚡ NAWAT</div>
+    <div class="logo">⚡ คุณ นวัฒน์</div>
     <div class="menu">
         <a href="#rules">กฎกลาง</a>
         <a href="#check">กฎเช็ค</a>
@@ -64,10 +67,13 @@
 </nav>
 
 <div class="container">
+    <!-- รูปปกด้านบนสุด (แก้ชื่อไฟล์ cover.jpg ให้ตรงกับชื่อไฟล์ใน GitHub) -->
+    <img src="cover.jpg" alt="คุณ นวัฒน์" class="cover-img" onerror="this.style.display='none'">
+
     <!-- ส่วนหัวและนาฬิกา -->
     <div class="hero">
         <div class="badge">⚡ OFFICIAL MIDDLEMAN</div>
-        <h1>🔥 NAWAT 🔥</h1>
+        <h1>🔥 คุณ นวัฒน์ 🔥</h1>
         <p>กลางเกมมาตรฐาน กฎชัดเจน โอนไว ตรวจสอบได้</p>
         <div class="clock-box">
             <div class="clock-label">เวลาปัจจุบัน</div>
@@ -120,7 +126,7 @@
         <button class="copy-btn" style="margin-bottom:0;" onclick="copyRaw('2361273020', this)">📋 คัดลอกเลขบัญชีกสิกรไทย</button>
     </div>
 
-    <div class="card card-green">ชื่อบช กสิกรไทย/Wallet ✅ นวันฒน์ ด้วงกลาง ✅</div>
+    <div class="card card-green">ชื่อบช กสิกรไทย/Wallet ✅ นวัฒน์ ด้วงกลาง ✅</div>
     <div class="card card-center">🤗 โอนแล้วแจ้งสลิปด้วยน้าา 🌷💖<br><small style="color:#94a3b8;">กรณีฝาก ฝากไม่เล่น/โยก หัก 5 บาท</small></div>
 
     <!-- ตารางค่าธรรมเนียม -->
