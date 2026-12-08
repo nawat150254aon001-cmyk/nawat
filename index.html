@@ -4,31 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NAWAT - กฎกลางและช่องทางโอน</title>
-    
-    <!-- แท็กแสดงรูปปกเวลาส่งลิงก์ในแชต Messenger / Facebook -->
     <meta property="og:title" content="NAWAT - กฎกลางและช่องทางโอน">
     <meta property="og:description" content="กลางเกมมาตรฐาน กฎชัดเจน โอนไว ตรวจสอบได้">
     <meta property="og:url" content="https://vercel.app">
-    <meta property="og:image" content="https://postimg.cc">
+    <meta property="og:image" content="https://vercel.app">
     <meta property="og:type" content="website">
-
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; scroll-behavior: smooth; }
         body { background-color: #050811; color: #ffffff; padding-bottom: 50px; }
-        
-        /* แถบเมนูด้านบน */
         nav { position: sticky; top: 0; background: rgba(5, 8, 17, 0.95); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; z-index: 100; }
         .logo { color: #38bdf8; font-weight: 700; font-size: 1.1rem; }
         .menu a { color: #cbd5e1; text-decoration: none; font-size: 0.85rem; margin-left: 12px; }
         .menu a:hover { color: #38bdf8; }
-
         .container { max-width: 480px; margin: 0 auto; padding: 20px 15px; }
-
-        /* รูปปกด้านบนสุด (แสดงเต็มใบ ไม่ตัดขอบ) */
         .cover-img { width: 100%; height: auto; border-radius: 16px; margin-bottom: 20px; border: 1px solid #38bdf8; box-shadow: 0 4px 25px rgba(56, 189, 248, 0.3); display: block; }
-
-        /* ส่วนหัวและนาฬิกา */
         .hero { text-align: center; padding: 25px 15px; background: radial-gradient(circle, #1e293b 0%, #050811 80%); border-radius: 16px; margin-bottom: 25px; }
         .badge { display: inline-block; border: 1px solid #38bdf8; color: #38bdf8; padding: 4px 14px; border-radius: 20px; font-size: 0.75rem; margin-bottom: 10px; }
         .hero h1 { font-size: 2rem; letter-spacing: 2px; margin-bottom: 5px; }
@@ -37,33 +27,22 @@
         .clock-label { color: #38bdf8; font-size: 0.8rem; }
         #clock { font-size: 2rem; font-weight: 700; margin: 5px 0; letter-spacing: 2px; }
         #date { color: #94a3b8; font-size: 0.85rem; }
-
-        /* หัวข้อแต่ละส่วน */
         .section-title { color: #38bdf8; font-size: 1.2rem; font-weight: 700; margin: 30px 0 15px; }
         .section-title span { opacity: 0.6; margin-right: 6px; }
-
-        /* ปุ่มคัดลอก */
         .copy-btn { width: 100%; background: #0f172a; color: #ffffff; border: 1px solid #334155; padding: 12px; border-radius: 10px; font-size: 0.95rem; cursor: pointer; margin-bottom: 15px; transition: 0.2s; }
         .copy-btn:active { background: #1e293b; border-color: #38bdf8; }
-
-        /* กล่องข้อความกฎ */
         .card { background: #0b1120; border: 1px solid #1e293b; border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; font-size: 0.9rem; line-height: 1.5; }
         .card-red { background: #2a0a0a; border: 1px solid #7f1d1d; color: #fca5a5; }
         .card-green { background: #06281e; border: 1px solid #059669; color: #6ee7b7; text-align: center; font-weight: 600; }
         .card-center { text-align: center; }
-
-        /* ตารางค่าธรรมเนียม */
         table { width: 100%; border-collapse: collapse; margin-top: 10px; }
         th, td { padding: 10px; text-align: left; border-bottom: 1px solid #1e293b; font-size: 0.9rem; }
         th:last-child, td:last-child { text-align: right; color: #38bdf8; font-weight: 600; }
-
-        /* ตัวเลขบัญชี */
         .acc-num { font-size: 1.5rem; font-weight: 700; letter-spacing: 1px; margin: 8px 0 12px; }
         .footer { text-align: center; color: #64748b; font-size: 0.75rem; margin-top: 30px; }
     </style>
 </head>
 <body>
-
 <nav>
     <div class="logo">⚡ NAWAT</div>
     <div class="menu">
@@ -73,12 +52,8 @@
         <a href="#bank">ช่องทางโอน</a>
     </div>
 </nav>
-
 <div class="container">
-    <!-- รูปปกด้านบนสุด -->
-    <img src="https://postimg.cc" alt="NAWAT" class="cover-img">
-
-    <!-- ส่วนหัวและนาฬิกา -->
+    <img src="IMG_2349.jpeg" alt="NAWAT" class="cover-img">
     <div class="hero">
         <div class="badge">⚡ OFFICIAL MIDDLEMAN</div>
         <h1>🔥 NAWAT 🔥</h1>
@@ -89,8 +64,6 @@
             <div id="date">กำลังโหลดวันที่...</div>
         </div>
     </div>
-
-    <!-- 02 กฎกลาง -->
     <div id="rules" class="section-title"><span>02</span>กฎกลาง</div>
     <button class="copy-btn" onclick="copyText('rules-text', this)">📋 คัดลอกกฎทั้งหมด</button>
     <div id="rules-text">
@@ -103,8 +76,6 @@
         <div class="card card-red">กฎห้าม 📌<br>ห้ามส่งรูป/คลิป 18+ ทำผิดกฎหัก 5</div>
         <div class="card card-red card-center">👈 ค่ากลางหัก 5 วินทุกกรณี 👉</div>
     </div>
-
-    <!-- 03 กฎการเช็ค -->
     <div id="check" class="section-title"><span>03</span>กฎการเช็ค</div>
     <button class="copy-btn" onclick="copyText('check-text', this)">📋 คัดลอกกฎการเช็ค</button>
     <div id="check-text">
@@ -114,30 +85,21 @@
         <div class="card">4️⃣ เช็คได้ 1 รอบไม่เกิน 30 นาที</div>
         <div class="card">5️⃣ ถ้าเจอไฟล์ปรับแพ้ทุกกรณี / ถ้าข้างในไฟล์เปล่าไม่ปรับ</div>
     </div>
-
-    <!-- 04 ค่ากลาง -->
     <div id="fee" class="section-title"><span>04</span>ค่ากลาง</div>
     <div class="card card-center" style="font-size: 1.2rem; font-weight: 700;">📍 ค่ากลาง 5 บาท 📍</div>
-
-    <!-- 05 ช่องทางโอน -->
     <div id="bank" class="section-title"><span>05</span>ช่องทางโอน</div>
-    
     <div class="card">
         <div style="color: #94a3b8; font-size: 0.85rem;">💳 TrueMoney Wallet</div>
         <div class="acc-num" id="wallet-num">0971402065</div>
         <button class="copy-btn" style="margin-bottom:0;" onclick="copyRaw('0971402065', this)">📋 คัดลอกเลข Wallet</button>
     </div>
-
     <div class="card">
         <div style="color: #94a3b8; font-size: 0.85rem;">🏦 ธนาคารกสิกรไทย (KBank)</div>
         <div class="acc-num" id="bank-num">2361273020</div>
         <button class="copy-btn" style="margin-bottom:0;" onclick="copyRaw('2361273020', this)">📋 คัดลอกเลขบัญชีกสิกรไทย</button>
     </div>
-
     <div class="card card-green">ชื่อบช กสิกรไทย/Wallet ✅ นวัฒน์ ด้วงกลาง ✅</div>
     <div class="card card-center">🤗 โอนแล้วแจ้งสลิปด้วยน้าา 🌷💖<br><small style="color:#94a3b8;">กรณีฝาก ฝากไม่เล่น/โยก หัก 5 บาท</small></div>
-
-    <!-- ตารางค่าธรรมเนียม -->
     <div class="card">
         <div style="text-align: center; font-weight: 700; margin-bottom: 10px;">🟡 วอเลตค่าธรรมเนียมตามนี้คับ 🟡</div>
         <table>
@@ -149,17 +111,12 @@
             <tr><td>🔴 80++</td><td>5 บาท</td></tr>
         </table>
     </div>
-
-    <!-- คำเตือน -->
     <div class="card card-red card-center">
         ⚠️<br>🔴 เช็คเลขบัญชีก่อนโอนเงินทุกครั้งนะครับ โอนผิดไม่รับผิดชอบทุกกรณีนะครับ 🔴
     </div>
-
     <div class="footer">© NAWAT MIDDLEMAN SYSTEM</div>
 </div>
-
 <script>
-    // ระบบนาฬิกาและวันที่ไทยเรียลไทม์
     function updateClock() {
         const now = new Date();
         const timeStr = now.toLocaleTimeString('th-TH', { hour12: false });
@@ -169,8 +126,6 @@
     }
     setInterval(updateClock, 1000);
     updateClock();
-
-    // ระบบปุ่มคัดลอกข้อความในกล่อง
     function copyText(elementId, btn) {
         const text = document.getElementById(elementId).innerText;
         navigator.clipboard.writeText(text).then(() => {
@@ -179,8 +134,6 @@
             setTimeout(() => btn.innerText = oldText, 2000);
         });
     }
-
-    // ระบบปุ่มคัดลอกเลขบัญชี
     function copyRaw(text, btn) {
         navigator.clipboard.writeText(text).then(() => {
             const oldText = btn.innerText;
@@ -189,6 +142,5 @@
         });
     }
 </script>
-
 </body>
 </html>
