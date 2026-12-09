@@ -159,24 +159,41 @@
 
     <div class="footer">© NAWAT MIDDLEMAN SYSTEM</div>
 </div>
-
 <script>
     function updateClock() {
-        var now = new Date();
-        var h = now.getHours();
-        var m = now.getMinutes();
-        var s = now.getSeconds();
-<script>
-setInterval(function() {
-    var d = new Date();
-    var h = ("0" + d.getHours()).slice(-2);
-    var m = ("0" + d.getMinutes()).slice(-2);
-    var s = ("0" + d.getSeconds()).slice(-2);
-    document.getElementById("clock").innerHTML = h + ":" + m + ":" + s;
-    var days = ["วันอาทิตย์", "วันจันทร์", "วันอังคาร", "วันพุธ", "วันพฤหัสบดี", "วันศุกร์", "วันเสาร์"];
-    var months = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
-    document.getElementById("date").innerHTML = days[d.getDay()] + "ที่ " + d.getDate() + " " + months[d.getMonth()] + " " + (d.getFullYear() + 543);
-}, 1000);
+        var d = new Date();
+        var h = ("0" + d.getHours()).slice(-2);
+        var m = ("0" + d.getMinutes()).slice(-2);
+        var s = ("0" + d.getSeconds()).slice(-2);
+        document.getElementById("clock").innerHTML = h + ":" + m + ":" + s;
+
+        var days = ["วันอาทิตย์", "วันจันทร์", "วันอังคาร", "วันพุธ", "วันพฤหัสบดี", "วันศุกร์", "วันเสาร์"];
+        var months = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
+        document.getElementById("date").innerHTML = days[d.getDay()] + "ที่ " + d.getDate() + " " + months[d.getMonth()] + " " + (d.getFullYear() + 543);
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    function copySingle(text, btn) {
+        var el = document.createElement("textarea");
+        el.value = text;
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand("copy");
+        document.body.removeChild(el);
+        var oldText = btn.innerHTML;
+        btn.innerHTML = "✅ คัดลอกเรียบร้อยแล้ว!";
+        setTimeout(function() { btn.innerHTML = oldText; }, 2000);
+    }
+
+    function copyText(elementId, btn) {
+        var container = document.getElementById(elementId);
+        var lines = [];
+        for (var i = 0; i < container.children.length; i++) {
+            lines.push(container.children[i].innerText.trim());
+        }
+        copySingle(lines.join("\n"), btn);
+    }
 </script>
 </body>
 </html>
