@@ -35,6 +35,8 @@
         .card-red { background: #2a0a0a; border: 1px solid #7f1d1d; color: #fecaca; }
         .card-green { background: #06281e; border: 1px solid #047857; color: #a7f3d0; font-weight: 600; text-align: center; }
         .card-center { text-align: center; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+        .grid-2 .card { margin-bottom: 0; text-align: center; }
         table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.92rem; }
         th, td { padding: 10px; text-align: left; border-bottom: 1px solid #1e293b; }
         th { color: #38bdf8; font-weight: 600; }
@@ -73,24 +75,51 @@
     <div id="rules" class="section-title"><span>02</span> กฎกลาง</div>
     <button class="copy-btn" onclick="copyText('rules-text', this)">📋 คัดลอกกฎทั้งหมด</button>
     <div id="rules-text">
-        <div class="card">✅ ตั้งชื่อกลุ่มแล้ว ยก หัก 5 คนยก</div>
+        <div class="card">✅ ตั้งชื่อกลุ่มแล้วยก หัก 5 คนยก</div>
         <div class="card">✅ ค้าน เรื่องละ 30 นาที ห้ามค้านซ้ำ ค้านซ้ำนับใหม่</div>
         <div class="card">✅ หลังจบไม่ค้านครบ 3 นาทีโอนทันที แชทนิ่ง 3 นาทีไม่ค้านโอน</div>
-        <div class="card">✅ ย้อน ย้อนไม่ครบ ย้อนหาย รีไม่มี ปรับแพ้เท่านั้น ‼️</div>
-        <div class="card">✅ ห้ามแก้ไขข้อความ ถ้าแก้แล้วไม่นับ ต้องเขียนใหม่</div>
+        <div class="card">✅ ย้อน ย้อนไม่ครบ ย้อนหายรีไม่มี ปรับแพ้เท่านั้น‼️</div>
+        <div class="card">✅ ห้ามแก้ไขข้อความถ้าแก้แล้วไม่นับ ต้องเขียนใหม่</div>
+        <div class="card">✅ จะเพิ่มอะไร จะแบนไร บอกให้ชัดเจน</div>
         <div class="card">✅ 1 เกมค้านได้สูงสุด 3 ครั้ง เท่านั้น ‼️</div>
-        <div class="card card-red">กฎห้าม 📌<br>ห้ามส่งรูป/คลิป 18+ ทำผิดกฎหัก 5</div>
+        <div class="card">✅ ไม่รับค้านมโน ไม่รับค้านตัวย่อ เต็มเท่านั้น ‼️</div>
+        <div class="card">✅ ไม่รับกฎเหลี่ยม ไม่รับกฎข้อความเล็ก</div>
+        <div class="card">✅ ดึงคนไม่ครบหรือเกินก่อนเล่นถ้าไม่ตั้งสปอนปรับแพ้</div>
+        <div class="card">✅ ค้านละเช็คไม่ได้ ❌</div>
+        <div class="card">✅ 7 วินต้องย้อนครบ ย้อนล่าสุดไม่ได้ยกเว้น เกมรีสกอ/เกมทบถ้าไม่ปักย้อนครบได้แค่เกมล่าสุด</div>
+        <div class="card">✅ สกิลปล่อยว่างไม่หัก</div>
+        <div class="card">✅ ไม่นับแบนหมก แบนเวล</div>
+        <div class="card">✅ ไม่นับกฎทิ้งพก ถือแต่ไม่ยิงไม่มีดาเมจไม่หัก</div>
+        <div class="card">✅ สร้างผิดไม่หัก</div>
+        <div class="card">
+            ✅ ย้อนทีนับ<br>
+            🍒 ย้อนติดประวัติเฟส<br>
+            🍒 ย้อนติดสลิป<br>
+            🍒 ย้อนติดแชท<br>
+            🍒 อัดช็อตยิง<br>
+            🍒 อัดคลิปปัดเกมเข้าเพลสโตและอัดช็อตยิง
+        </div>
+        <div class="card card-red">กฎห้าม 📌 ห้ามส่งรูป/คลิป 18+ ทำผิดกฎหัก 5</div>
         <div class="card card-red card-center">👉 ค่ากลางหัก 5 วินทุกกรณี 👈</div>
+        <div class="grid-2">
+            <div class="card">ไม่ปักไม่นับ 📌</div>
+            <div class="card">จบค้านทันที ✅</div>
+        </div>
     </div>
 
     <div id="check" class="section-title"><span>03</span> กฎการเช็ค</div>
     <button class="copy-btn" onclick="copyText('check-text', this)">📋 คัดลอกกฎการเช็ค</button>
     <div id="check-text">
-        <div class="card">1️⃣ คนค้านเริ่มโทร คนโดนเช็คต้องแชร์จอภายใน 2 นาที ไม่แชร์ปรับแพ้</div>
-        <div class="card">2️⃣ จะเช็คใครบ้างให้พิมพ์ระบุในกลุ่มก่อนเท่านั้น (ไม่พิมพ์ไม่ปรับ)</div>
-        <div class="card">3️⃣ คนเช็คต้องอัดคลิปตั้งแต่เริ่ม - จบ</div>
-        <div class="card">4️⃣ เช็คได้ 1 รอบไม่เกิน 30 นาที</div>
-        <div class="card">5️⃣ ถ้าเจอไฟล์ปรับแพ้ทุกกรณี / ถ้าข้างในไฟล์เปล่าไม่ปรับ</div>
+        <div class="card">1. คนค้านเริ่มโทร คนโดนเช็คต้องแชร์ต่อภายใน 2 นาทีไม่แชร์ปรับแพ้</div>
+        <div class="card">2. จะเช็คใครบ้างให้พิมพ์ระบุในกลุ่มก่อนเท่านั้น (ไม่พิมพ์ไม่ปรับ)</div>
+        <div class="card">3. คนเช็คต้องอัดคลิปตั้งแต่เริ่ม - จบ</div>
+        <div class="card">4. คนค้านเช็คเสร็จให้แจ้งปิดจอลงกลุ่มเท่านั้น</div>
+        <div class="card">5. จอหลุดได้ไม่เกิน 2 นาทีคุณเช็คต้องมีคลิปเต็ม</div>
+        <div class="card">6. จอดับจอดำจอค้างแจ้งลงกลุ่มไม่พิมพ์เตือน = ปรับ</div>
+        <div class="card">7. เช็คได้แค่ในสตรีมเท่านั้น ห้ามให้เปิดไฟล์หรือเข้าตั้งค่า</div>
+        <div class="card">8. ชวนคุยนอกเรื่องไม่เช็คแล้ว</div>
+        <div class="card">9. แชร์จอทุกคนถ้าขอเช็คทีละคน ต้องเปิดจอค้างไว้</div>
+        <div class="card">10. ถ้าเจอไฟล์ปรับแพ้ทุกกรณี / ถ้าข้างในไฟล์เปล่าไม่ปรับ</div>
     </div>
 
     <div id="fee" class="section-title"><span>04</span> ค่ากลาง</div>
@@ -133,34 +162,7 @@
 
 <script>
     function updateClock() {
-        const now = new Date();
-        const timeStr = now.toLocaleTimeString('th-TH', { hour12: false });
-        const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-        const dateStr = now.toLocaleDateString('th-TH', dateOptions);
-        document.getElementById('clock').innerText = timeStr;
-        document.getElementById('date').innerText = dateStr;
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
-
-    function copySingle(text, btn) {
-        navigator.clipboard.writeText(text).then(() => {
-            const oldText = btn.innerText;
-            btn.innerText = '✅ คัดลอกเรียบร้อยแล้ว!';
-            setTimeout(() => { btn.innerText = oldText; }, 2000);
-        });
-    }
-
-    function copyText(elementId, btn) {
-        const container = document.getElementById(elementId);
-        const lines = Array.from(container.children).map(el => el.innerText.trim()).join('\n');
-        navigator.clipboard.writeText(lines).then(() => {
-            const oldText = btn.innerText;
-            btn.innerText = '✅ คัดลอกเรียบร้อยแล้ว!';
-            setTimeout(() => { btn.innerText = oldText; }, 2000);
-        });
-    }
-</script>
-
-</body>
-</html>
+        var now = new Date();
+        var h = now.getHours();
+        var m = now.getMinutes();
+        var s = now.getSeconds();
