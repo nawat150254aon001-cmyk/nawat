@@ -11,322 +11,212 @@
   <meta property="og:image" content="https://vercel.app">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://vercel.app">
-
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Kanit', sans-serif; }
-    body {
-      background-color: #090512;
-      color: #ffffff;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    #landing-page {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      text-align: center;
-      background: linear-gradient(rgba(9, 5, 18, 0.78), rgba(9, 5, 18, 0.92)), url('cover.jpg') center/cover no-repeat;
-      background-color: #090512;
-    }
-
-    .main-title {
-      font-size: 2.8rem;
-      font-weight: 800;
-      text-shadow: 0 0 15px #a855f7, 0 0 30px #9333ea;
-      margin-bottom: 5px;
-    }
-    .sub-title {
-      font-family: 'Orbitron', sans-serif;
-      letter-spacing: 6px;
-      color: #d8b4fe;
-      font-size: 0.95rem;
-      margin-bottom: 30px;
-    }
-
-    .clock-container {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 15px;
-    }
-    .time-box {
-      background: rgba(25, 14, 45, 0.85);
-      border: 1px solid #9333ea;
-      box-shadow: 0 0 15px rgba(147, 51, 234, 0.4);
-      border-radius: 16px;
-      width: 85px;
-      padding: 12px 5px;
-    }
-    .time-num {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.8rem;
-      font-weight: 900;
-    }
-    .time-label { font-size: 0.75rem; color: #c084fc; margin-top: 2px; }
+    body { background: #090512; color: #fff; min-height: 100vh; }
+    #landing-page { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; background: linear-gradient(rgba(9,5,18,.78), rgba(9,5,18,.92)), url('cover.jpg') center/cover no-repeat; }
+    .main-title { font-size: 2.8rem; font-weight: 800; text-shadow: 0 0 15px #a855f7, 0 0 30px #9333ea; }
+    .sub-title { font-family: 'Orbitron', sans-serif; letter-spacing: 6px; color: #d8b4fe; font-size: .95rem; margin-bottom: 28px; }
+    .clock-container { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .time-box { background: rgba(25,14,45,.85); border: 1px solid #9333ea; box-shadow: 0 0 15px rgba(147,51,234,.4); border-radius: 16px; width: 85px; padding: 12px 5px; }
+    .time-num { font-family: 'Orbitron', sans-serif; font-size: 1.8rem; font-weight: 900; }
+    .time-label { font-size: .75rem; color: #c084fc; }
     .colon { font-size: 1.8rem; color: #a855f7; font-weight: bold; }
-
-    .date-text { font-size: 0.9rem; color: #e9d5ff; margin-bottom: 25px; }
-
-    .warning-box {
-      background: rgba(20, 10, 35, 0.9);
-      border: 1px solid #a855f7;
-      box-shadow: 0 0 20px rgba(168, 85, 247, 0.35);
-      border-radius: 18px;
-      padding: 18px 20px;
-      width: 100%;
-      max-width: 380px;
-      margin-bottom: 25px;
-    }
+    .date-text { font-size: .9rem; color: #e9d5ff; margin-bottom: 24px; }
+    .warning-box { background: rgba(20,10,35,.9); border: 1px solid #a855f7; box-shadow: 0 0 20px rgba(168,85,247,.35); border-radius: 18px; padding: 18px; width: 100%; max-width: 380px; margin-bottom: 24px; }
     .warning-title { font-size: 1.15rem; font-weight: 800; margin-bottom: 4px; }
-    .warning-sub { font-size: 0.8rem; color: #cbd5e1; }
-
-    .enter-btn {
-      background: linear-gradient(90deg, #9333ea, #c084fc, #9333ea);
-      color: #fff;
-      border: none;
-      border-radius: 16px;
-      padding: 16px 30px;
-      width: 100%;
-      max-width: 380px;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      cursor: pointer;
-      box-shadow: 0 0 20px rgba(168, 85, 247, 0.7);
-      transition: transform 0.2s;
-    }
-    .enter-btn:active { transform: scale(0.97); }
-
-    #menu-page {
-      display: none;
-      padding: 20px;
-      max-width: 450px;
-      margin: 0 auto;
-    }
-    .home-btn {
-      background: rgba(30, 15, 50, 0.9);
-      border: 1px solid #9333ea;
-      color: #fff;
-      padding: 8px 16px;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      cursor: pointer;
-      margin-bottom: 15px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .warning-sub { font-size: .8rem; color: #cbd5e1; }
+    .enter-btn { background: linear-gradient(90deg, #9333ea, #c084fc, #9333ea); color: #fff; border: none; border-radius: 16px; padding: 16px; width: 100%; max-width: 380px; font-family: 'Orbitron', sans-serif; font-size: 1.05rem; font-weight: 700; letter-spacing: 2px; cursor: pointer; box-shadow: 0 0 20px rgba(168,85,247,.7); }
+    #menu-page { display: none; padding: 20px; max-width: 450px; margin: 0 auto; }
+    .home-btn { background: rgba(30,15,50,.9); border: 1px solid #9333ea; color: #fff; padding: 8px 16px; border-radius: 20px; font-size: .85rem; cursor: pointer; margin-bottom: 15px; }
     .menu-header { text-align: center; margin-bottom: 18px; }
     .menu-header h2 { font-size: 2rem; text-shadow: 0 0 15px #a855f7; }
-    .menu-header p { font-size: 0.9rem; color: #d8b4fe; }
-
-    .banner-img {
-      width: 100%;
-      border-radius: 16px;
-      border: 1.5px solid #9333ea;
-      box-shadow: 0 0 15px rgba(147, 51, 234, 0.4);
-      margin-bottom: 20px;
-      display: block;
-    }
-
-    .card {
-      position: relative;
-      height: 140px;
-      border-radius: 20px;
-      border: 1.5px solid #9333ea;
-      box-shadow: 0 0 18px rgba(147, 51, 234, 0.35);
-      margin-bottom: 16px;
-      overflow: hidden;
-      display: flex;
-      align-items: flex-end;
-      padding: 18px;
-      background: linear-gradient(135deg, #240b36 0%, #120621 100%);
-      background-size: cover;
-      background-position: center;
-      cursor: pointer;
-    }
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(9, 5, 18, 0.95) 15%, rgba(9, 5, 18, 0.3) 100%);
-    }
-    .card-content {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-    }
-    .card-num { font-family: 'Orbitron', sans-serif; font-size: 0.8rem; color: #c084fc; font-weight: 700; }
+    .menu-header p { font-size: .9rem; color: #d8b4fe; }
+    .banner-img { width: 100%; border-radius: 16px; border: 1.5px solid #9333ea; margin-bottom: 20px; display: block; }
+    .card { position: relative; height: 130px; border-radius: 20px; border: 1.5px solid #9333ea; box-shadow: 0 0 18px rgba(147,51,234,.35); margin-bottom: 16px; overflow: hidden; display: flex; align-items: flex-end; padding: 18px; background: linear-gradient(135deg, #240b36, #120621) center/cover; cursor: pointer; }
+    .card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(9,5,18,.95) 15%, rgba(9,5,18,.3)); }
+    .card-content { position: relative; z-index: 1; width: 100%; display: flex; justify-content: space-between; align-items: flex-end; }
+    .card-num { font-family: 'Orbitron', sans-serif; font-size: .8rem; color: #c084fc; font-weight: 700; }
     .card-title { font-size: 1.35rem; font-weight: 800; }
-    .card-desc { font-size: 0.8rem; color: #cbd5e1; }
-    .view-btn {
-      background: #a855f7;
-      color: #fff;
-      padding: 6px 16px;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      box-shadow: 0 0 10px #a855f7;
-    }
-
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.88);
-      z-index: 99;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-box {
-      background: #140a24;
-      border: 1.5px solid #a855f7;
-      box-shadow: 0 0 25px rgba(168, 85, 247, 0.5);
-      border-radius: 20px;
-      padding: 20px;
-      width: 100%;
-      max-width: 420px;
-      max-height: 85vh;
-      overflow-y: auto;
-    }
+    .card-desc { font-size: .8rem; color: #cbd5e1; }
+    .view-btn { background: #a855f7; color: #fff; padding: 6px 16px; border-radius: 20px; font-size: .85rem; font-weight: 600; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.88); z-index: 99; align-items: center; justify-content: center; padding: 16px; }
+    .modal-box { background: #140a24; border: 1.5px solid #a855f7; border-radius: 20px; padding: 20px; width: 100%; max-width: 420px; max-height: 85vh; overflow-y: auto; }
     .modal-title { font-size: 1.3rem; font-weight: 800; color: #d8b4fe; margin-bottom: 14px; text-align: center; }
-
-    .info-card {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(168, 85, 247, 0.35);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      font-size: 0.9rem;
-      line-height: 1.5;
-    }
-    .info-card.red {
-      background: rgba(220, 38, 38, 0.15);
-      border-color: rgba(248, 113, 113, 0.5);
-      color: #fecaca;
-    }
-    .info-card.green {
-      background: rgba(16, 185, 129, 0.15);
-      border-color: rgba(52, 211, 153, 0.5);
-      color: #a7f3d0;
-      text-align: center;
-      font-weight: 600;
-    }
-    .acc-num {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: #fff;
-      letter-spacing: 1px;
-      margin: 6px 0;
-    }
-    .copy-btn {
-      width: 100%;
-      padding: 9px;
-      margin-top: 6px;
-      background: rgba(168, 85, 247, 0.25);
-      border: 1px solid #a855f7;
-      color: #fff;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .copy-btn:active { background: #a855f7; }
-
-    .fee-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.85rem; }
-    .fee-table th { color: #c084fc; text-align: left; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.15); }
-    .fee-table th:last-child, .fee-table td:last-child { text-align: right; }
-    .fee-table td { padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
-
-    .close-btn {
-      margin-top: 14px;
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: 12px;
-      background: #9333ea;
-      color: #fff;
-      font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-    }
+    .info-card { background: rgba(255,255,255,.05); border: 1px solid rgba(168,85,247,.35); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; font-size: .9rem; line-height: 1.6; white-space: pre-line; }
+    .info-card.red { background: rgba(220,38,38,.15); border-color: rgba(248,113,113,.5); color: #fecaca; text-align: center; }
+    .info-card.green { background: rgba(16,185,129,.15); border-color: rgba(52,211,153,.5); color: #a7f3d0; text-align: center; font-weight: 600; }
+    .acc-num { font-family: 'Orbitron', sans-serif; font-size: 1.35rem; font-weight: 800; margin: 4px 0; }
+    .copy-btn { width: 100%; padding: 9px; margin-top: 6px; background: rgba(168,85,247,.25); border: 1px solid #a855f7; color: #fff; border-radius: 10px; font-size: .85rem; font-weight: 600; cursor: pointer; }
+    .close-btn { margin-top: 14px; width: 100%; padding: 12px; border: none; border-radius: 12px; background: #9333ea; color: #fff; font-weight: 600; cursor: pointer; }
   </style>
 </head>
 <body>
-
   <div id="landing-page">
     <div class="main-title">🔥 NAWAT 🔥</div>
     <div class="sub-title">NAWAT</div>
-
     <div class="clock-container">
-      <div class="time-box">
-        <div class="time-num" id="hours">00</div>
-        <div class="time-label">ชั่วโมง</div>
-      </div>
+      <div class="time-box"><div class="time-num" id="hours">00</div><div class="time-label">ชั่วโมง</div></div>
       <div class="colon">:</div>
-      <div class="time-box">
-        <div class="time-num" id="minutes">00</div>
-        <div class="time-label">นาที</div>
-      </div>
+      <div class="time-box"><div class="time-num" id="minutes">00</div><div class="time-label">นาที</div></div>
       <div class="colon">:</div>
-      <div class="time-box">
-        <div class="time-num" id="seconds">00</div>
-        <div class="time-label">วินาที</div>
-      </div>
+      <div class="time-box"><div class="time-num" id="seconds">00</div><div class="time-label">วินาที</div></div>
     </div>
-
     <div class="date-text" id="thai-date">กำลังโหลดวันที่...</div>
-
     <div class="warning-box">
       <div class="warning-title">⚠️ กรุณาอ่านกฎก่อนโอน ⚠️</div>
       <div class="warning-sub">โปรดอ่านกฎและรายละเอียดให้ครบถ้วนก่อนใช้บริการ</div>
     </div>
-
     <button class="enter-btn" onclick="openMenu()">⚡ ENTER WEBSITE ⚡</button>
   </div>
-
   <div id="menu-page">
     <button class="home-btn" onclick="goHome()">🏠 หน้าแรก</button>
-    <div class="menu-header">
-      <h2>🔥 เมนูหลัก 🔥</h2>
-      <p>เลือกหมวดที่ต้องการดู</p>
-    </div>
-
+    <div class="menu-header"><h2>🔥 เมนูหลัก 🔥</h2><p>เลือกหมวดที่ต้องการดู</p></div>
     <img src="cover.jpg" alt="คุณ นวัฒน์" class="banner-img" onerror="this.style.display='none'">
-
     <div class="card" style="background-image: url('bg1.jpg');" onclick="showModal('bank')">
-      <div class="card-content">
-        <div>
-          <div class="card-num">01</div>
-          <div class="card-title">💸 ช่องทางการโอน</div>
-          <div class="card-desc">ค่าธรรมเนียม & เลขบัญชี</div>
-        </div>
-        <div class="view-btn">เข้าดู</div>
-      </div>
+      <div class="card-content"><div><div class="card-num">01</div><div class="card-title">💸 ช่องทางการโอน</div><div class="card-desc">ค่าธรรมเนียม & เลขบัญชี</div></div><div class="view-btn">เข้าดู</div></div>
     </div>
-
     <div class="card" style="background-image: url('bg2.jpg');" onclick="showModal('rules')">
-      <div class="card-content">
-        <div>
-          <div class="card-num">02</div>
-          <div class="card-title">📜 กฎ NAWAT</div>
-          <div class="card-desc">กฎทั้งหมด 7 ข้อ</div>
-        </div>
-        <div class="view-btn">เข้าดู</div>
-      </div>
+      <div class="card-content"><div><div class="card-num">02</div><div class="card-title">📜 กฎ NAWAT</div><div class="card-desc">กฎทั้งหมด 7 ข้อ</div></div><div class="view-btn">เข้าดู</div></div>
     </div>
-
     <div class="card" style="background-image: url('bg3.jpg');" onclick="showModal('trade')">
-      <div class="card-content">
-        <div>
+      <div class="card-content"><div><div class="card-num">03</div><div class="card-title">⚖️ กฎการค้าน</div><div class="card-desc">ขั้นตอนและเงื่อนไขการค้าน</div></div><div class="view-btn">เข้าดู</div></div>
+    </div>
+    <div class="card" style="background-image: url('bg4.jpg');" onclick="showModal('check')">
+      <div class="card-content"><div><div class="card-num">04</div><div class="card-title">🔍 กฎการเช็ค</div><div class="card-desc">การเข้าโทรและแชร์จอ</div></div><div class="view-btn">เข้าดู</div></div>
+    </div>
+  </div>
+  <div class="modal" id="info-modal" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-title" id="modal-title">หัวข้อ</div>
+      <div id="modal-body"></div>
+      <button class="close-btn" onclick="closeModal()">ปิดหน้าต่าง</button>
+    </div>
+  </div>
+  <script>
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('hours').textContent = String(now.getHours()).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(now.getSeconds()).padStart(2, '0');
+      const days = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+      const months = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+      document.getElementById('thai-date').textContent = 'วัน' + days[now.getDay()] + 'ที่ ' + now.getDate() + ' ' + months[now.getMonth()] + ' ' + (now.getFullYear() + 543);
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function openMenu() {
+      document.getElementById('landing-page').style.display = 'none';
+      document.getElementById('menu-page').style.display = 'block';
+    }
+    function goHome() {
+      document.getElementById('menu-page').style.display = 'none';
+      document.getElementById('landing-page').style.display = 'flex';
+    }
+
+    const db = {
+      bank: {
+        title: '💸 ช่องทางการโอน & ค่าธรรมเนียม',
+        items: [
+          { text: '📍 ค่ากลาง 5 บาท 📍', center: true },
+          { text: '💳 TrueMoney Wallet', num: '0971402065', copy: '0971402065', btn: '📋 คัดลอกเลข Wallet' },
+          { text: '🏦 ธนาคารกสิกรไทย (KBank)', num: '2361273020', copy: '2361273020', btn: '📋 คัดลอกเลขบัญชีกสิกรไทย' },
+          { text: 'ชื่อบช กสิกรไทย/Wallet ✅ นวัฒน์ ด้วงกลาง ✅', style: 'green' },
+          { text: '🤗 โอนแล้วแจ้งสลิปด้วยน้าา 🌷💖\nกรณีฝาก ฝากไม่เล่น/โยก หัก 5 บาท', center: true },
+          { text: '🟡 วอเลตค่าธรรมเนียมตามนี้คับ 🟡\n📍 0-10 : ฟรีเนียม 📍\n🔴 11-40 : 1 บาท\n🔴 41-60 : 2 บาท\n🔴 61-80 : 3 บาท\n🔴 80++ : 5 บาท' },
+          { text: '⚠️\n🔴 เช็คเลขบัญชีก่อนโอนเงินทุกครั้งนะครับ โอนผิดไม่รับผิดชอบทุกกรณีนะครับ 🔴', style: 'red' }
+        ]
+      },
+      rules: {
+        title: '📜 กฎ NAWAT',
+        copyAll: 'กฎ NAWAT ทั้งหมด\n✅ ตั้งชื่อกลุ่มแล้ว ยก หัก 5 คนยก\n✅ ค้าน เรื่องละ 30 นาที ห้ามค้านซ้ำ ค้านซ้ำนับใหม่\n✅ หลังจบไม่ค้านครบ 3 นาทีโอนทันที แชทนิ่ง 3 นาทีไม่ค้านโอน\n✅ ย้อน ย้อนไม่ครบ ย้อนหาย รีไม่มี ปรับแพ้เท่านั้น ‼️\n✅ ห้ามแก้ไขข้อความ ถ้าแก้แล้วไม่นับ ต้องเขียนใหม่\n✅ 1 เกมค้านได้สูงสุด 3 ครั้ง เท่านั้น ‼️\n📌 กฎห้าม: ห้ามส่งรูป/คลิป 18+ ทำผิดกฎหัก 5\n👉 ค่ากลางหัก 5 วินทุกกรณี 👈',
+        copyBtn: '📋 คัดลอกกฎทั้งหมด',
+        items: [
+          { text: '✅ ตั้งชื่อกลุ่มแล้ว ยก หัก 5 คนยก' },
+          { text: '✅ ค้าน เรื่องละ 30 นาที ห้ามค้านซ้ำ ค้านซ้ำนับใหม่' },
+          { text: '✅ หลังจบไม่ค้านครบ 3 นาทีโอนทันที แชทนิ่ง 3 นาทีไม่ค้านโอน' },
+          { text: '✅ ย้อน ย้อนไม่ครบ ย้อนหาย รีไม่มี ปรับแพ้เท่านั้น ‼️' },
+          { text: '✅ ห้ามแก้ไขข้อความ ถ้าแก้แล้วไม่นับ ต้องเขียนใหม่' },
+          { text: '✅ 1 เกมค้านได้สูงสุด 3 ครั้ง เท่านั้น ‼️' },
+          { text: 'กฎห้าม 📌\nห้ามส่งรูป/คลิป 18+ ทำผิดกฎหัก 5', style: 'red' },
+          { text: '👉 ค่ากลางหัก 5 วินทุกกรณี 👈', style: 'red' }
+        ]
+      },
+      trade: {
+        title: '⚖️ กฎการค้าน',
+        items: [
+          { text: '✅ ค้าน เรื่องละ 30 นาที ห้ามค้านซ้ำ ค้านซ้ำนับใหม่' },
+          { text: '✅ 1 เกมค้านได้สูงสุด 3 ครั้ง เท่านั้น ‼️' },
+          { text: '✅ หลังจบไม่ค้านครบ 3 นาทีโอนทันที แชทนิ่ง 3 นาทีไม่ค้านโอน' },
+          { text: '✅ ห้ามแก้ไขข้อความ ถ้าแก้แล้วไม่นับ ต้องเขียนใหม่' },
+          { text: '✅ ย้อน ย้อนไม่ครบ ย้อนหาย รีไม่มี ปรับแพ้เท่านั้น ‼️' }
+        ]
+      },
+      check: {
+        title: '🔍 กฎการเช็ค',
+        copyAll: 'กฎการเช็ค NAWAT\n1️⃣ คนค้านเริ่มโทร คนโดนเช็คต้องแชร์จอภายใน 2 นาที ไม่แชร์ปรับแพ้\n2️⃣ จะเช็คใครบ้างให้พิมพ์ระบุในกลุ่มก่อนเท่านั้น (ไม่พิมพ์ไม่ปรับ)\n3️⃣ คนเช็คต้องอัดคลิปตั้งแต่เริ่ม - จบ\n4️⃣ เช็คได้ 1 รอบไม่เกิน 30 นาที\n5️⃣ ถ้าเจอไฟล์ปรับแพ้ทุกกรณี / ถ้าข้างในไฟล์เปล่าไม่ปรับ',
+        copyBtn: '📋 คัดลอกกฎการเช็ค',
+        items: [
+          { text: '1️⃣ คนค้านเริ่มโทร คนโดนเช็คต้องแชร์จอภายใน 2 นาที ไม่แชร์ปรับแพ้' },
+          { text: '2️⃣ จะเช็คใครบ้างให้พิมพ์ระบุในกลุ่มก่อนเท่านั้น (ไม่พิมพ์ไม่ปรับ)' },
+          { text: '3️⃣ คนเช็คต้องอัดคลิปตั้งแต่เริ่ม - จบ' },
+          { text: '4️⃣ เช็คได้ 1 รอบไม่เกิน 30 นาที' },
+          { text: '5️⃣ ถ้าเจอไฟล์ปรับแพ้ทุกกรณี / ถ้าข้างในไฟล์เปล่าไม่ปรับ' }
+        ]
+      }
+    };
+
+    function makeCopyBtn(label, textToCopy) {
+      const btn = document.createElement('button');
+      btn.className = 'copy-btn';
+      btn.textContent = label;
+      btn.onclick = function() {
+        navigator.clipboard.writeText(textToCopy);
+        btn.textContent = '✅ คัดลอกเรียบร้อย!';
+        setTimeout(function() { btn.textContent = label; }, 1500);
+      };
+      return btn;
+    }
+
+    function showModal(key) {
+      const data = db[key];
+      document.getElementById('modal-title').textContent = data.title;
+      const body = document.getElementById('modal-body');
+      body.innerHTML = '';
+
+      if (data.copyAll) {
+        const topBox = document.createElement('div');
+        topBox.className = 'info-card';
+        topBox.appendChild(makeCopyBtn(data.copyBtn, data.copyAll));
+        body.appendChild(topBox);
+      }
+
+      data.items.forEach(function(item) {
+        const card = document.createElement('div');
+        card.className = 'info-card' + (item.style ? ' ' + item.style : '');
+        if (item.center) card.style.textAlign = 'center';
+        card.textContent = item.text;
+
+        if (item.num) {
+          const numDiv = document.createElement('div');
+          numDiv.className = 'acc-num';
+          numDiv.textContent = item.num;
+          card.appendChild(numDiv);
+        }
+        if (item.copy) {
+          card.appendChild(makeCopyBtn(item.btn, item.copy));
+        }
+        body.appendChild(card);
+      });
+
+      document.getElementById('info-modal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('info-modal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
