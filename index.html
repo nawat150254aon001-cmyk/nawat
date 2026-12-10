@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NAWAT - โปรดอ่านกฎก่อนโอน</title>
   <meta property="og:title" content="NAWAT - โปรดอ่านกฎก่อนโอน">
-  <meta property="og:description" content="โปรดอ่านกฎและรายละเอียดให้ครบถ้วนก่อนใช้  <meta property="og:url" content="https://vercel.app">
+  <meta property="og:description" content="โปรดอ่านกฎและรายละเอียดให้ครบถ้วนก่อนใช้บริการ">
+  <meta property="og:url" content="https://vercel.app">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://vercel.app">
   <meta name="twitter:card" content="summary_large_image">
@@ -16,14 +17,14 @@
     body { background: #090512; color: #fff; min-height: 100vh; }
     #landing-page { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; background: linear-gradient(rgba(9,5,18,.78), rgba(9,5,18,.92)), url('cover.jpg') center/cover no-repeat; }
     .main-title { font-size: 2.8rem; font-weight: 800; text-shadow: 0 0 15px #a855f7, 0 0 30px #9333ea; }
-    .sub-title { font-family: 'Orbitron', sans-serif; letter-spacing: 6px; color: #d8b4fe; font-size: .95rem; margin-bottom: 28px; }
+    .sub-title { font-family: 'Orbitron', sans-serif; letter-spacing: 6px; color: #d8b4fe; font-size: .95rem; margin-bottom: 24px; }
     .clock-container { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
     .time-box { background: rgba(25,14,45,.85); border: 1px solid #9333ea; box-shadow: 0 0 15px rgba(147,51,234,.4); border-radius: 16px; width: 85px; padding: 12px 5px; }
     .time-num { font-family: 'Orbitron', sans-serif; font-size: 1.8rem; font-weight: 900; }
     .time-label { font-size: .75rem; color: #c084fc; }
     .colon { font-size: 1.8rem; color: #a855f7; font-weight: bold; }
-    .date-text { font-size: .9rem; color: #e9d5ff; margin-bottom: 24px; }
-    .warning-box { background: rgba(20,10,35,.9); border: 1px solid #a855f7; box-shadow: 0 0 20px rgba(168,85,247,.35); border-radius: 18px; padding: 18px; width: 100%; max-width: 380px; margin-bottom: 24px; }
+    .date-text { font-size: .9rem; color: #e9d5ff; margin-bottom: 22px; }
+    .warning-box { background: rgba(20,10,35,.9); border: 1px solid #a855f7; box-shadow: 0 0 20px rgba(168,85,247,.35); border-radius: 18px; padding: 18px; width: 100%; max-width: 380px; margin-bottom: 22px; }
     .warning-title { font-size: 1.15rem; font-weight: 800; margin-bottom: 4px; }
     .warning-sub { font-size: .8rem; color: #cbd5e1; }
     .enter-btn { background: linear-gradient(90deg, #9333ea, #c084fc, #9333ea); color: #fff; border: none; border-radius: 16px; padding: 16px; width: 100%; max-width: 380px; font-family: 'Orbitron', sans-serif; font-size: 1.05rem; font-weight: 700; letter-spacing: 2px; cursor: pointer; box-shadow: 0 0 20px rgba(168,85,247,.7); }
@@ -32,7 +33,7 @@
     .menu-header { text-align: center; margin-bottom: 18px; }
     .menu-header h2 { font-size: 2rem; text-shadow: 0 0 15px #a855f7; }
     .menu-header p { font-size: .9rem; color: #d8b4fe; }
-    .banner-img { width: 100%; border-radius: 16px; border: 1.5px solid #9333ea; margin-bottom: 20px; display: block; }
+    .banner-img { width: 100%; border-radius: 16px; border: 1.5px solid #a855f7; box-shadow: 0 0 18px rgba(168,85,247,.45); margin-bottom: 18px; display: block; }
     .card { position: relative; height: 130px; border-radius: 20px; border: 1.5px solid #9333ea; box-shadow: 0 0 18px rgba(147,51,234,.35); margin-bottom: 16px; overflow: hidden; display: flex; align-items: flex-end; padding: 18px; background: linear-gradient(135deg, #240b36, #120621) center/cover; cursor: pointer; }
     .card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(9,5,18,.95) 15%, rgba(9,5,18,.3)); }
     .card-content { position: relative; z-index: 1; width: 100%; display: flex; justify-content: space-between; align-items: flex-end; }
@@ -53,6 +54,7 @@
 </head>
 <body>
   <div id="landing-page">
+    <img src="cover.jpg" alt="คุณ นวัฒน์" class="banner-img" style="max-width:380px;" onerror="this.style.display='none'">
     <div class="main-title">🔥 NAWAT 🔥</div>
     <div class="sub-title">NAWAT</div>
     <div class="clock-container">
