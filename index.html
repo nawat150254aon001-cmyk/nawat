@@ -1,199 +1,340 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NAWAT - กฎกลางและช่องทางโอน</title>
-    <meta property="og:title" content="NAWAT - กฎกลางและช่องทางโอน">
-    <meta property="og:description" content="กลางเกมมาตรฐาน กฎชัดเจน โอนไว ตรวจสอบได้">
-    <meta property="og:url" content="https://vercel.app">
-    <meta property="og:type" content="website">
-    <link href="https://googleapis.com" rel="stylesheet">
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Kanit', sans-serif; scroll-behavior: smooth; }
-        body { background-color: #050811; color: #f8fafc; line-height: 1.6; }
-        nav { position: sticky; top: 0; background: rgba(5, 8, 17, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid #1e293b; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; z-index: 100; }
-        .logo { color: #38bdf8; font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 6px; text-decoration: none; }
-        .menu { display: flex; gap: 12px; font-size: 0.85rem; }
-        .menu a { color: #cbd5e1; text-decoration: none; transition: 0.2s; }
-        .menu a:hover { color: #38bdf8; }
-        .container { max-width: 480px; margin: 0 auto; padding: 16px; }
-        .cover-img { width: 100%; height: auto; border-radius: 16px; border: 1px solid #1e293b; box-shadow: 0 0 25px rgba(56, 189, 248, 0.15); margin-bottom: 20px; display: block; }
-        .hero { text-align: center; padding: 10px 0 24px; }
-        .badge { display: inline-block; padding: 6px 16px; border-radius: 50px; border: 1px solid #0284c7; background: rgba(2, 132, 199, 0.12); color: #38bdf8; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 12px; }
-        .hero h1 { font-size: 2rem; letter-spacing: 1px; margin-bottom: 6px; display: flex; align-items: center; justify-content: center; gap: 8px; }
-        .hero p { color: #94a3b8; font-size: 0.9rem; margin-bottom: 20px; }
-        .clock-box { background: #0b1120; border: 1px solid #0284c7; border-radius: 16px; padding: 16px; box-shadow: 0 0 20px rgba(2, 132, 199, 0.15); }
-        .clock-label { color: #38bdf8; font-size: 0.85rem; margin-bottom: 4px; }
-        #clock { font-size: 2.2rem; font-weight: 700; letter-spacing: 2px; color: #ffffff; }
-        #date { color: #94a3b8; font-size: 0.85rem; margin-top: 2px; }
-        .section-title { font-size: 1.2rem; font-weight: 700; margin: 28px 0 14px; display: flex; align-items: center; gap: 8px; color: #f8fafc; }
-        .section-title span { color: #38bdf8; }
-        .copy-btn { width: 100%; background: #0f172a; color: #f8fafc; border: 1px solid #334155; padding: 12px; border-radius: 12px; font-size: 0.95rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 12px; transition: 0.2s; }
-        .copy-btn:active { background: #1e293b; transform: scale(0.98); }
-        .card { background: #0b1120; border: 1px solid #1e293b; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; font-size: 0.92rem; }
-        .card-red { background: #2a0a0a; border: 1px solid #7f1d1d; color: #fecaca; }
-        .card-green { background: #06281e; border: 1px solid #047857; color: #a7f3d0; font-weight: 600; text-align: center; }
-        .card-center { text-align: center; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-        .grid-2 .card { margin-bottom: 0; text-align: center; }
-        table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.92rem; }
-        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #1e293b; }
-        th { color: #38bdf8; font-weight: 600; }
-        th:last-child, td:last-child { text-align: right; color: #38bdf8; font-weight: 600; }
-        tr:last-child td { border-bottom: none; }
-        .acc-num { font-size: 1.5rem; font-weight: 700; letter-spacing: 1px; color: #ffffff; margin: 4px 0 10px; }
-        .footer { text-align: center; color: #64748b; font-size: 0.78rem; margin: 32px 0 16px; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAWAT - โปรดอ่านกฎก่อนโอน</title>
+  <!-- ตั้งค่ารูปปกเวลาแชร์ลิงก์ -->
+  <meta property="og:title" content="NAWAT - โปรดอ่านกฎก่อนโอน">
+  <meta property="og:description" content="โปรดอ่านกฎและรายละเอียดให้ครบถ้วนก่อนใช้บริการ">
+  <meta property="og:image" content="cover.jpg">
+
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Kanit', sans-serif; }
+    body {
+      background-color: #090512;
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* พื้นหลังหน้าแรก (ใส่รูปปก cover.jpg เป็นพื้นหลังจางๆ) */
+    #landing-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      background: linear-gradient(rgba(9, 5, 18, 0.78), rgba(9, 5, 18, 0.92)), url('cover.jpg') center/cover no-repeat;
+      position: relative;
+    }
+
+    .main-title {
+      font-size: 2.8rem;
+      font-weight: 800;
+      text-shadow: 0 0 15px #a855f7, 0 0 30px #9333ea;
+      margin-bottom: 5px;
+    }
+    .sub-title {
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 6px;
+      color: #d8b4fe;
+      font-size: 0.95rem;
+      margin-bottom: 30px;
+    }
+
+    /* กล่องนาฬิกา */
+    .clock-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    .time-box {
+      background: rgba(25, 14, 45, 0.85);
+      border: 1px solid #9333ea;
+      box-shadow: 0 0 15px rgba(147, 51, 234, 0.4);
+      border-radius: 16px;
+      width: 85px;
+      padding: 12px 5px;
+    }
+    .time-num {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+    }
+    .time-label { font-size: 0.75rem; color: #c084fc; margin-top: 2px; }
+    .colon { font-size: 1.8rem; color: #a855f7; font-weight: bold; }
+
+    .date-text { font-size: 0.9rem; color: #e9d5ff; margin-bottom: 25px; }
+
+    /* กล่องเตือน */
+    .warning-box {
+      background: rgba(20, 10, 35, 0.9);
+      border: 1px solid #a855f7;
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.35);
+      border-radius: 18px;
+      padding: 18px 20px;
+      width: 100%;
+      max-width: 380px;
+      margin-bottom: 25px;
+    }
+    .warning-title { font-size: 1.15rem; font-weight: 800; margin-bottom: 4px; }
+    .warning-sub { font-size: 0.8rem; color: #cbd5e1; }
+
+    /* ปุ่ม Enter */
+    .enter-btn {
+      background: linear-gradient(90deg, #9333ea, #c084fc, #9333ea);
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      padding: 16px 30px;
+      width: 100%;
+      max-width: 380px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.7);
+      transition: transform 0.2s;
+    }
+    .enter-btn:active { transform: scale(0.97); }
+
+    /* หน้าเมนูหลัก */
+    #menu-page {
+      display: none;
+      padding: 20px;
+      max-width: 450px;
+      margin: 0 auto;
+    }
+    .home-btn {
+      background: rgba(30, 15, 50, 0.9);
+      border: 1px solid #9333ea;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      margin-bottom: 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .menu-header { text-align: center; margin-bottom: 20px; }
+    .menu-header h2 { font-size: 2rem; text-shadow: 0 0 15px #a855f7; }
+    .menu-header p { font-size: 0.9rem; color: #d8b4fe; }
+
+    /* แบนเนอร์รูปปกในหน้าเมนู */
+    .banner-img {
+      width: 100%;
+      border-radius: 16px;
+      border: 1.5px solid #9333ea;
+      box-shadow: 0 0 15px rgba(147, 51, 234, 0.4);
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    /* การ์ดเมนู */
+    .card {
+      position: relative;
+      height: 150px;
+      border-radius: 20px;
+      border: 1.5px solid #9333ea;
+      box-shadow: 0 0 18px rgba(147, 51, 234, 0.35);
+      margin-bottom: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 18px;
+      background-size: cover;
+      background-position: center;
+      cursor: pointer;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(9, 5, 18, 0.95) 15%, rgba(9, 5, 18, 0.35) 100%);
+    }
+    .card-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .card-num { font-family: 'Orbitron', sans-serif; font-size: 0.8rem; color: #c084fc; font-weight: 700; }
+    .card-title { font-size: 1.35rem; font-weight: 800; }
+    .card-desc { font-size: 0.8rem; color: #cbd5e1; }
+    .view-btn {
+      background: #a855f7;
+      color: #fff;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 0 10px #a855f7;
+    }
+
+    /* หน้าต่างป๊อปอัปแสดงข้อมูล */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      z-index: 99;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #140a24;
+      border: 1.5px solid #a855f7;
+      box-shadow: 0 0 25px rgba(168, 85, 247, 0.5);
+      border-radius: 20px;
+      padding: 20px;
+      width: 100%;
+      max-width: 420px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .modal-title { font-size: 1.3rem; font-weight: 800; color: #d8b4fe; margin-bottom: 14px; text-align: center; }
+
+    /* กล่องย่อยใน Modal */
+    .info-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .info-card.red {
+      background: rgba(220, 38, 38, 0.12);
+      border-color: rgba(248, 113, 113, 0.5);
+      color: #fecaca;
+    }
+    .info-card.green {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #a7f3d0;
+      text-align: center;
+      font-weight: 600;
+    }
+    .acc-num {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 1px;
+      margin: 6px 0;
+    }
+    .copy-btn {
+      width: 100%;
+      padding: 8px;
+      margin-top: 6px;
+      background: rgba(168, 85, 247, 0.25);
+      border: 1px solid #a855f7;
+      color: #fff;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:active { background: #a855f7; }
+
+    .fee-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.85rem; }
+    .fee-table th { color: #c084fc; text-align: left; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .fee-table th:last-child, .fee-table td:last-child { text-align: right; }
+    .fee-table td { padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+
+    .close-btn {
+      margin-top: 14px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: #9333ea;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
 
-<nav>
-    <a href="#" class="logo">⚡ NAWAT</a>
-    <div class="menu">
-        <a href="#rules">กฎกลาง</a>
-        <a href="#check">กฎเช็ค</a>
-        <a href="#fee">ค่ากลาง</a>
-        <a href="#bank">ช่องทางโอน</a>
+  <!-- หน้าที่ 1: หน้าต้อนรับ -->
+  <div id="landing-page">
+    <div class="main-title">🔥 NAWAT 🔥</div>
+    <div class="sub-title">NAWAT</div>
+
+    <div class="clock-container">
+      <div class="time-box">
+        <div class="time-num" id="hours">00</div>
+        <div class="time-label">ชั่วโมง</div>
+      </div>
+      <div class="colon">:</div>
+      <div class="time-box">
+        <div class="time-num" id="minutes">00</div>
+        <div class="time-label">นาที</div>
+      </div>
+      <div class="colon">:</div>
+      <div class="time-box">
+        <div class="time-num" id="seconds">00</div>
+        <div class="time-label">วินาที</div>
+      </div>
     </div>
-</nav>
 
-<div class="container">
-    <img src="IMG_2356.jpg" alt="NAWAT" class="cover-img">
+    <div class="date-text" id="thai-date">กำลังโหลดวันที่...</div>
 
-    <div class="hero">
-        <div class="badge">⚡ OFFICIAL MIDDLEMAN</div>
-        <h1>🔥 NAWAT 🔥</h1>
-        <p>กลางเกมมาตรฐาน กฎชัดเจน โอนไว ตรวจสอบได้</p>
-        <div class="clock-box">
-            <div class="clock-label">เวลาปัจจุบัน</div>
-            <div id="clock">00:00:00</div>
-            <div id="date">กำลังโหลดวันที่...</div>
+    <div class="warning-box">
+      <div class="warning-title">⚠️ กรุณาอ่านกฎก่อนโอน ⚠️</div>
+      <div class="warning-sub">โปรดอ่านกฎและรายละเอียดให้ครบถ้วนก่อนใช้บริการ</div>
+    </div>
+
+    <button class="enter-btn" onclick="openMenu()">⚡ ENTER WEBSITE ⚡</button>
+  </div>
+
+  <!-- หน้าที่ 2: เมนูหลัก -->
+  <div id="menu-page">
+    <button class="home-btn" onclick="goHome()">🏠 หน้าแรก</button>
+    <div class="menu-header">
+      <h2>🔥 เมนูหลัก 🔥</h2>
+      <p>เลือกหมวดที่ต้องการดู</p>
+    </div>
+
+    <!-- แบนเนอร์รูปปก "คุณ นวัฒน์" -->
+    <img src="cover.jpg" alt="คุณ นวัฒน์" class="banner-img" onerror="this.style.display='none'">
+
+    <div class="card" style="background-image: url('bg1.jpg');" onclick="showModal('bank')">
+      <div class="card-content">
+        <div>
+          <div class="card-num">01</div>
+          <div class="card-title">💸 ช่องทางการโอน</div>
+          <div class="card-desc">ค่าธรรมเนียม & เลขบัญชี</div>
         </div>
+        <div class="view-btn">เข้าดู</div>
+      </div>
     </div>
 
-    <div id="rules" class="section-title"><span>02</span> กฎกลาง</div>
-    <button class="copy-btn" onclick="copyText('rules-text', this)">📋 คัดลอกกฎทั้งหมด</button>
-    <div id="rules-text">
-        <div class="card">✅ ตั้งชื่อกลุ่มแล้วยก หัก 5 คนยก</div>
-        <div class="card">✅ ค้าน เรื่องละ 30 นาที ห้ามค้านซ้ำ ค้านซ้ำนับใหม่</div>
-        <div class="card">✅ หลังจบไม่ค้านครบ 3 นาทีโอนทันที แชทนิ่ง 3 นาทีไม่ค้านโอน</div>
-        <div class="card">✅ ย้อน ย้อนไม่ครบ ย้อนหายรีไม่มี ปรับแพ้เท่านั้น‼️</div>
-        <div class="card">✅ ห้ามแก้ไขข้อความถ้าแก้แล้วไม่นับ ต้องเขียนใหม่</div>
-        <div class="card">✅ จะเพิ่มอะไร จะแบนไร บอกให้ชัดเจน</div>
-        <div class="card">✅ 1 เกมค้านได้สูงสุด 3 ครั้ง เท่านั้น ‼️</div>
-        <div class="card">✅ ไม่รับค้านมโน ไม่รับค้านตัวย่อ เต็มเท่านั้น ‼️</div>
-        <div class="card">✅ ไม่รับกฎเหลี่ยม ไม่รับกฎข้อความเล็ก</div>
-        <div class="card">✅ ดึงคนไม่ครบหรือเกินก่อนเล่นถ้าไม่ตั้งสปอนปรับแพ้</div>
-        <div class="card">✅ ค้านละเช็คไม่ได้ ❌</div>
-        <div class="card">✅ 7 วินต้องย้อนครบ ย้อนล่าสุดไม่ได้ยกเว้น เกมรีสกอ/เกมทบถ้าไม่ปักย้อนครบได้แค่เกมล่าสุด</div>
-        <div class="card">✅ สกิลปล่อยว่างไม่หัก</div>
-        <div class="card">✅ ไม่นับแบนหมก แบนเวล</div>
-        <div class="card">✅ ไม่นับกฎทิ้งพก ถือแต่ไม่ยิงไม่มีดาเมจไม่หัก</div>
-        <div class="card">✅ สร้างผิดไม่หัก</div>
-        <div class="card">
-            ✅ ย้อนทีนับ<br>
-            🍒 ย้อนติดประวัติเฟส<br>
-            🍒 ย้อนติดสลิป<br>
-            🍒 ย้อนติดแชท<br>
-            🍒 อัดช็อตยิง<br>
-            🍒 อัดคลิปปัดเกมเข้าเพลสโตและอัดช็อตยิง
+    <div class="card" style="background-image: url('bg2.jpg');" onclick="showModal('rules')">
+      <div class="card-content">
+        <div>
+          <div class="card-num">02</div>
+          <div class="card-title">📜 กฎ NAWAT</div>
+          <div class="card-desc">กฎทั้งหมด 7 ข้อ</div>
         </div>
-        <div class="card card-red">กฎห้าม 📌 ห้ามส่งรูป/คลิป 18+ ทำผิดกฎหัก 5</div>
-        <div class="card card-red card-center">👉 ค่ากลางหัก 5 วินทุกกรณี 👈</div>
-        <div class="grid-2">
-            <div class="card">ไม่ปักไม่นับ 📌</div>
-            <div class="card">จบค้านทันที ✅</div>
-        </div>
+        <div class="view-btn">เข้าดู</div>
+      </div>
     </div>
 
-    <div id="check" class="section-title"><span>03</span> กฎการเช็ค</div>
-    <button class="copy-btn" onclick="copyText('check-text', this)">📋 คัดลอกกฎการเช็ค</button>
-    <div id="check-text">
-        <div class="card">1. คนค้านเริ่มโทร คนโดนเช็คต้องแชร์ต่อภายใน 2 นาทีไม่แชร์ปรับแพ้</div>
-        <div class="card">2. จะเช็คใครบ้างให้พิมพ์ระบุในกลุ่มก่อนเท่านั้น (ไม่พิมพ์ไม่ปรับ)</div>
-        <div class="card">3. คนเช็คต้องอัดคลิปตั้งแต่เริ่ม - จบ</div>
-        <div class="card">4. คนค้านเช็คเสร็จให้แจ้งปิดจอลงกลุ่มเท่านั้น</div>
-        <div class="card">5. จอหลุดได้ไม่เกิน 2 นาทีคุณเช็คต้องมีคลิปเต็ม</div>
-        <div class="card">6. จอดับจอดำจอค้างแจ้งลงกลุ่มไม่พิมพ์เตือน = ปรับ</div>
-        <div class="card">7. เช็คได้แค่ในสตรีมเท่านั้น ห้ามให้เปิดไฟล์หรือเข้าตั้งค่า</div>
-        <div class="card">8. ชวนคุยนอกเรื่องไม่เช็คแล้ว</div>
-        <div class="card">9. แชร์จอทุกคนถ้าขอเช็คทีละคน ต้องเปิดจอค้างไว้</div>
-        <div class="card">10. ถ้าเจอไฟล์ปรับแพ้ทุกกรณี / ถ้าข้างในไฟล์เปล่าไม่ปรับ</div>
-    </div>
-
-    <div id="fee" class="section-title"><span>04</span> ค่ากลาง</div>
-    <div class="card card-center" style="font-size: 1.15rem; font-weight: 700;">📍 ค่ากลาง 5 บาท 📍</div>
-
-    <div id="bank" class="section-title"><span>05</span> ช่องทางโอน</div>
-    <div class="card">
-        <div style="color: #94a3b8; font-size: 0.85rem;">💳 TrueMoney Wallet</div>
-        <div class="acc-num" id="wallet-num">0971402065</div>
-        <button class="copy-btn" style="margin-bottom: 0;" onclick="copySingle('0971402065', this)">📋 คัดลอกเลข Wallet</button>
-    </div>
-
-    <div class="card">
-        <div style="color: #94a3b8; font-size: 0.85rem;">🏦 ธนาคารกสิกรไทย (KBank)</div>
-        <div class="acc-num" id="bank-num">2361273020</div>
-        <button class="copy-btn" style="margin-bottom: 0;" onclick="copySingle('2361273020', this)">📋 คัดลอกเลขบัญชีกสิกรไทย</button>
-    </div>
-
-    <div class="card card-green">ชื่อบช กสิกรไทย/Wallet ✅ นวัฒน์ ด้วงกลาง ✅</div>
-    <div class="card card-center">🤗 โอนแล้วแจ้งสลิปด้วยน้าา 🌷💖<br><span style="color: #94a3b8; font-size: 0.82rem;">กรณีฝาก ฝากไม่เล่น/โยก หัก 5 บาท</span></div>
-
-    <div class="card">
-        <div style="text-align: center; font-weight: 600; margin-bottom: 8px;">🟡 วอเลตค่าธรรมเนียมตามนี้คับ 🟡</div>
-        <table>
-            <tr><th>ยอดโอน</th><th>ค่าธรรมเนียม</th></tr>
-            <tr><td>📍 0-10</td><td>ฟรีเนียม 📍</td></tr>
-            <tr><td>🔴 11-40</td><td>1 บาท</td></tr>
-            <tr><td>🔴 41-60</td><td>2 บาท</td></tr>
-            <tr><td>🔴 61-80</td><td>3 บาท</td></tr>
-            <tr><td>🔴 80++</td><td>5 บาท</td></tr>
-        </table>
-    </div>
-
-    <div class="card card-red card-center">
-        ⚠️<br>🔴 เช็คเลขบัญชีก่อนโอนเงินทุกครั้งนะครับ โอนผิดไม่รับผิดชอบทุกกรณีนะครับ 🔴
-    </div>
-
-    <div class="footer">© NAWAT MIDDLEMAN SYSTEM</div>
-</div>
-<script>
-    function updateClock() {
-        var d = new Date();
-        var h = ("0" + d.getHours()).slice(-2);
-        var m = ("0" + d.getMinutes()).slice(-2);
-        var s = ("0" + d.getSeconds()).slice(-2);
-        document.getElementById("clock").innerHTML = h + ":" + m + ":" + s;
-
-        var days = ["วันอาทิตย์", "วันจันทร์", "วันอังคาร", "วันพุธ", "วันพฤหัสบดี", "วันศุกร์", "วันเสาร์"];
-        var months = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
-        document.getElementById("date").innerHTML = days[d.getDay()] + "ที่ " + d.getDate() + " " + months[d.getMonth()] + " " + (d.getFullYear() + 543);
-    }
-    updateClock();
-    setInterval(updateClock, 1000);
-
-    function copySingle(text, btn) {
-        var el = document.createElement("textarea");
-        el.value = text;
-        document.body.appendChild(el);
-        el.select();
-        document.execCommand("copy");
-        document.body.removeChild(el);
-        var oldText = btn.innerHTML;
-        btn.innerHTML = "✅ คัดลอกเรียบร้อยแล้ว!";
-        setTimeout(function() { btn.innerHTML = oldText; }, 2000);
-    }
-
-    function copyText(elementId, btn) {
-        var container = document.getElementById(elementId);
-        var lines = [];
-        for (var i = 0; i < container.children.length; i++) {
-            lines.push(container.children[i].innerText.trim());
-        }
-        copySingle(lines.join("\n"), btn);
-    }
-</script>
-</body>
-</html>
+    <div class="card" style="background-image: url('bg3.jpg');" onclick="showModal('trade')">
+      <div class="card-content">
+        <div>
